@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de roles de usuario</title>
+</head>
+<body>
+
+    ROles usuarios
+
+
+    <br>
+{% if messages %}
+<div class="alert alert-danger position-relative" style="font-size: 1.5em;">
+  <ul class="list-unstyled mb-0">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+      {{ message }}
+    </li>
+    {% endfor %}
+  </ul>
+  <script>
+    setTimeout(function() {
+      document.querySelector('.alert').classList.add('fade');
+      setTimeout(function() {
+        document.querySelector('.alert').style.display = 'none';
+      }, 3500); 
+    }, 4000); 
+  </script>
+</div>
+{% endif %}
+
+<br>
+
+<div>
+<table class="table table-dark table-hover">
+  <thead>
+    <tr>
+      <th scope="col">ID ROL</th>
+      <th scope="col">TIPO ROL</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rol %}
+    <tr>
+      <td>{{r.id_rol}}</td>
+      <td>{{r.tipo_rol}}</td>
+    </tr>
+
+    {% endfor %}
+
+  </tbody>
+</table>
+</div>
+    
+
+<form  id="myform" action="{% url 'agregarROL' %}" method="POST" class="row">
+  {% csrf_token %} 
+  <!-- Campo de texto -->
+  <label hidden for="id_rol">id_rol:</label ><br>
+  <input type="text" id="id_rol" name="id_rol"  hidden><br><br>
+
+  <!-- Campo de correo -->
+  <label for="tipo_rol">tipo_rol:</label><br>
+  <input type="text" id="tipo_rol" name="tipo_rol" required><br><br>
+
+  <!-- Botón de envío -->
+  <button type="submit">Enviar</button>
+</form>
+
+
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tipo documento usuarios</title>
+</head>
+<body>
+
+    tipo documento usuarios
+
+<br>
+{% if messages %}
+<div class="alert alert-danger position-relative" style="font-size: 1.5em;">
+  <ul class="list-unstyled mb-0">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+      {{ message }}
+    </li>
+    {% endfor %}
+  </ul>
+  <script>
+    setTimeout(function() {
+      document.querySelector('.alert').classList.add('fade');
+      setTimeout(function() {
+        document.querySelector('.alert').style.display = 'none';
+      }, 3500); 
+    }, 4000); 
+  </script>
+</div>
+{% endif %}
+
+<br>
+
+<div>
+<table class="table table-dark table-hover">
+  <thead>
+    <tr>
+      <th scope="col">id_TipoDocumento</th>
+      <th scope="col">nombre</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in Doc %}
+    <tr>
+      <td>{{d.id_TipoDocumento}}</td>
+      <td>{{d.nombre}}</td>
+    </tr>
+
+    {% endfor %}
+
+  </tbody>
+</table>
+</div>
+
+
+<form  id="myform" action="{% url 'agregarTipodocumento' %}" method="POST" class="row">
+  {% csrf_token %} 
+  <!-- Campo de texto -->
+  <label hidden for="id_TipoDocumento">id_TipoDocumento:</label ><br>
+  <input type="text" id="id_TipoDocumento" name="id_TipoDocumento"  hidden><br><br>
+
+  <!-- Campo de correo -->
+  <label for="nombre">documento:</label><br>
+  <input type="text" id="nombre" name="nombre" required><br><br>
+
+  <!-- Botón de envío -->
+  <button type="submit">Enviar</button>
+</form>
+    
+</body>
+</html>
